@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>뿌셔뿌셔!! - 스트레스 타파 액션</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 구글 폰트: Black Han Sans (강렬한 타이틀) & Noto Sans KR (본문) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 기본 폰트 및 터치 하이라이트 제거 */
+        html, body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        * {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .font-impact {
+            font-family: 'Black Han Sans', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        /* 아케이드 만화책 스타일 배경 패턴 */
+        .comic-bg {
+            background-color: #18181b;
+            background-image: radial-gradient(#27272a 2px, transparent 2px), radial-gradient(#27272a 2px, #18181b 2px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* 네온/코믹 타이틀 텍스트 그림자 */
+        .title-shadow {
+            text-shadow: 
+                0 4px 0 #b91c1c,
+                0 8px 0 #7f1d1d,
+                0 12px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        /* 아케이드 입체 버튼 효과 */
+        .arcade-btn {
+            transition: all 0.08s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 0 #991b1b, 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .arcade-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #991b1b, 0 4px 8px rgba(0,0,0,0.5);
+        }
+
+        .item-btn {
+            transition: all 0.1s ease;
+            box-shadow: 0 4px 0 #09090b;
+        }
+        .item-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #09090b;
+        }
+
+        /* 화면 흔들림 애니메이션 */
+        @keyframes screenShake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-8px, 6px) rotate(-1.5deg); }
+            40% { transform: translate(8px, -6px) rotate(1.5deg); }
+            60% { transform: translate(-6px, -4px) rotate(-1deg); }
+            80% { transform: translate(6px, 4px) rotate(1deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .shake-hard {
+            animation: screenShake 0.22s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* 타격 시 아이템 찌그러짐 애니메이션 */
+        @keyframes itemSquish {
+            0% { transform: scale(1, 1); }
+            30% { transform: scale(1.08, 0.88) rotate(-3deg); }
+            60% { transform: scale(0.95, 1.04) rotate(2deg); }
+            100% { transform: scale(1, 1) rotate(0deg); }
+        }
+        .squish-hit {
+            animation: itemSquish 0.18s ease-out;
+        }
+
+        /* 플로팅 타격 텍스트 애니메이션 */
+        @keyframes floatPop {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.4) rotate(-10deg);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(-50%, -80%) scale(1.2) rotate(5deg);
+            }
+            80% {
+                opacity: 1;
+                transform: translate(-50%, -140%) scale(1) rotate(-2deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -180%) scale(0.8);
+            }
+        }
+        .floating-text {
+            position: absolute;
+            pointer-events: none;
+            animation: floatPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            z-index: 40;
+            text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 4px 8px rgba(0,0,0,0.6);
+        }
+
+        /* 2.5D 실물 책 입체감 스타일 */
+        .book-3d {
+            position: relative;
+            border-radius: 6px 14px 14px 6px;
+            box-shadow: 
+                -10px 0 0 #e4e4e7, /* 책등/페이지 두께 느낌 */
+                -12px 0 0 #a1a1aa,
+                0 20px 35px rgba(0, 0, 0, 0.7),
+                inset 12px 0 15px rgba(0, 0, 0, 0.25); /* 책 제본 홈 */
+            transition: filter 0.15s ease;
+        }
+
+        /* 책 제본 라인 */
+        .book-spine-crease {
+            position: absolute;
+            left: 16px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: rgba(0, 0, 0, 0.25);
+            box-shadow: 1px 0 0 rgba(255, 255, 255, 0.2);
+        }
+
+        /* 우측 페이지 겹침 표현 */
+        .book-pages-edge {
+            position: absolute;
+            right: -8px;
+            top: 4px;
+            bottom: 4px;
+            width: 8px;
+            background: repeating-linear-gradient(
+                to right,
+                #f4f4f5,
+                #f4f4f5 1px,
+                #d4d4d8 1px,
+                #d4d4d8 2px
+            );
+            border-radius: 0 6px 6px 0;
+            border-top: 1px solid #a1a1aa;
+            border-bottom: 1px solid #a1a1aa;
+            border-right: 1px solid #a1a1aa;
+        }
+
+        /* 전자기기(키보드/시계) 2.5D 입체감 */
+        .gadget-3d {
+            position: relative;
+            border-radius: 18px;
+            box-shadow: 
+                0 12px 0 #27272a,
+                0 24px 35px rgba(0, 0, 0, 0.75),
+                inset 0 2px 4px rgba(255, 255, 255, 0.2);
+        }
+
+        /* 스크롤바 숨김 (가로 메뉴용) */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="comic-bg text-white min-h-screen w-full overflow-x-hidden overflow-y-auto flex flex-col relative" id="app-body">
+
+    <!-- 파티클 이펙트용 전체화면 캔버스 (클릭 통과) -->
+    <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-30"></canvas>
+
+    <!-- ==========================================
+         1. 메인 시작 화면 (Start Screen)
+         ========================================== -->
+    <div id="start-screen" class="flex-1 min-h-screen flex flex-col items-center justify-center p-6 py-12 z-20 relative">
+        <!-- 배경 장식용 번개/파편 아이콘 -->
+        <div class="absolute top-12 left-8 text-yellow-400/20 transform -rotate-12 pointer-events-none">
+            <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="absolute bottom-16 right-8 text-red-500/20 transform rotate-12 pointer-events-none">
+            <svg class="w-28 h-28" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L9 9l-7 3 7 3 3 7 3-7 7-3-7-3-3-7z"/></svg>
+        </div>
+
+        <!-- 배지 -->
+        <div class="bg-yellow-400 text-zinc-950 font-black text-xs sm:text-sm px-4 py-1.5 rounded-full mb-4 transform -rotate-2 shadow-lg tracking-wider uppercase border-2 border-zinc-950">
+            🔥 10대 스트레스 완전 타파! 🔥
+        </div>
+
+        <!-- 중앙 메인 타이틀: 뿌셔뿌셔!! -->
+        <h1 class="font-impact text-6xl sm:text-8xl md:text-9xl text-white title-shadow text-center leading-none mb-6 transform -rotate-2 select-none">
+            뿌셔<span class="text-yellow-400">뿌셔</span><span class="text-red-500">!!</span>
+        </h1>
+
+        <p class="text-zinc-300 text-sm sm:text-lg font-bold text-center max-w-md mb-10 bg-zinc-900/80 px-5 py-2.5 rounded-2xl border border-zinc-700/80">
+            시험 스트레스, 밀린 숙제... 오늘 다 부숴버리자!<br>
+            <span class="text-yellow-400">화면을 마구 터치해서 산산조각 내세요!</span>
+        </p>
+
+        <!-- 플레이 버튼 -->
+        <button id="play-btn" class="arcade-btn bg-gradient-to-b from-red-500 to-red-600 hover:from-red-400 hover:to-red-500 text-white font-impact text-3xl sm:text-4xl px-14 py-5 rounded-3xl border-4 border-zinc-950 flex items-center gap-3 cursor-pointer">
+            <span>플레이</span>
+            <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+    </div>
+
+    <!-- ==========================================
+         2. 게임 플레이 화면 (Smash Screen)
+         ========================================== -->
+    <div id="game-screen" class="hidden flex-1 min-h-screen flex flex-col justify-between w-full max-w-4xl mx-auto p-3 sm:p-5 pb-12 z-20 relative">
+        
+        <!-- 상단 헤더: 홈 버튼, 콤보 & 점수, 사운드 토글 -->
+        <header class="flex items-center justify-between gap-2 bg-zinc-900/90 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl border border-zinc-800 shadow-lg">
+            <button id="home-btn" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-zinc-700 flex items-center gap-1.5 transition cursor-pointer">
+                <span>🏠</span>
+                <span class="hidden sm:inline">처음으로</span>
+            </button>
+
+            <!-- 파괴 통계 및 콤보 -->
+            <div class="flex items-center gap-3 sm:gap-6">
+                <div class="text-center">
+                    <div class="text-[10px] sm:text-xs text-zinc-400 font-bold">완파 횟수</div>
+                    <div id="destroyed-count" class="font-impact text-lg sm:text-2xl text-yellow-400 leading-none">0개</div>
+                </div>
+                <div class="h-6 w-[1px] bg-zinc-700"></div>
+                <div class="text-center">
+                    <div class="text-[10px] sm:text-xs text-zinc-400 font-bold">타격 콤보</div>
+                    <div id="combo-count" class="font-impact text-lg sm:text-2xl text-red-500 leading-none">0 HIT</div>
+                </div>
+            </div>
+
+            <!-- 사운드 ON/OFF 버튼 -->
+            <button id="sound-toggle-btn" class="bg-zinc-800 hover:bg-zinc-700 text-yellow-400 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-zinc-700 flex items-center gap-1.5 transition cursor-pointer" title="효과음 켜기/끄기">
+                <span id="sound-icon">🔊</span>
+                <span id="sound-label" class="hidden sm:inline">소리 켜짐</span>
+            </button>
+        </header>
+
+        <!-- 대상 선택 바 (국어, 수학, 영어, 과학 책 + 추가 아이템) -->
+        <div class="my-2">
+            <div class="text-xs font-bold text-zinc-400 mb-1.5 px-1 flex items-center justify-between">
+                <span>🎯 뿌실 물건을 선택하세요!</span>
+                <span class="text-yellow-400/90">연타할수록 타격감 UP!</span>
+            </div>
+            <div id="item-selector" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- 버튼들은 JS에서 동적으로 생성됨 -->
+            </div>
+        </div>
+
+        <!-- 중앙 타격 스테이지 -->
+        <main class="flex-1 flex flex-col items-center justify-center relative my-1" id="smash-stage">
+            
+            <!-- 내구도(HP) 게이지 바 -->
+            <div class="w-full max-w-sm mb-4 sm:mb-6 bg-zinc-900/90 p-3 rounded-2xl border border-zinc-800 shadow-md">
+                <div class="flex justify-between items-center mb-1.5">
+                    <span id="current-item-title" class="font-black text-sm sm:text-base text-white">국어 책 (고등 국어)</span>
+                    <span id="hp-text" class="font-impact text-sm sm:text-base text-red-400">100%</span>
+                </div>
+                <div class="w-full h-4 bg-zinc-950 rounded-full overflow-hidden p-0.5 border border-zinc-700">
+                    <div id="hp-bar" class="h-full bg-gradient-to-r from-red-600 via-orange-500 to-yellow-400 rounded-full transition-all duration-100" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <!-- 실제 타격 대상 컨테이너 -->
+            <div id="target-wrapper" class="relative flex items-center justify-center cursor-pointer touch-manipulation p-4">
+                <!-- 실물 같은 책/아이템 그래픽이 렌더링되는 영역 -->
+                <div id="target-object" class="relative transition-transform">
+                    <!-- JS로 상세 그래픽 삽입 -->
+                </div>
+
+                <!-- 완파 시 나타나는 오버레이 버튼 -->
+                <div id="respawn-overlay" class="hidden absolute inset-0 flex flex-col items-center justify-center z-20 bg-zinc-950/60 backdrop-blur-xs rounded-3xl p-4 text-center">
+                    <div class="font-impact text-4xl sm:text-5xl text-yellow-400 title-shadow mb-2 animate-bounce">
+                        완전 파괴!!
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-zinc-200 mb-4">스트레스가 시원하게 날아갔습니다!</p>
+                    <button id="respawn-btn" class="arcade-btn bg-gradient-to-b from-yellow-400 to-amber-500 text-zinc-950 font-impact text-xl sm:text-2xl px-6 py-3 rounded-2xl border-2 border-zinc-950 cursor-pointer">
+                        새 책 가져오기 🔄
+                    </button>
+                </div>
+            </div>
+
+            <!-- 하단 힌트 및 도구 선택 -->
+            <div class="mt-4 sm:mt-6 mb-4 flex flex-wrap items-center justify-center gap-2">
+                <button data-tool="fist" class="tool-btn active bg-red-600 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-yellow-400 shadow-md flex items-center gap-1.5 cursor-pointer">
+                    <span>👊</span> <span>주먹 강타</span>
+                </button>
+                <button data-tool="hammer" class="tool-btn bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-zinc-700 shadow-md flex items-center gap-1.5 cursor-pointer">
+                    <span>🔨</span> <span>뿅망치 연타</span>
+                </button>
+                <button data-tool="rip" class="tool-btn bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-zinc-700 shadow-md flex items-center gap-1.5 cursor-pointer">
+                    <span>🖐️</span> <span>갈기갈기 찢기</span>
+                </button>
+                <button id="reset-current-btn" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-zinc-700 flex items-center gap-1 cursor-pointer ml-1" title="새것으로 교체">
+                    <span>🔄</span> <span class="hidden sm:inline">새로고침</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 뿌셔뿌셔!! 스트레스 해소 웹 애플리케이션 핵심 로직
+         * 1. Web Audio API 기반 타격/종이 찢어지는/파괴 효과음 합성기
+         * 2. 2.5D 실물 책 & 아이템 렌더링 및 단계별 파손(데미지) 시각화
+         * 3. HTML5 Canvas 물리 파티클 엔진 (날아가는 종이 조각, 먼지, 파편)
+         * ============================================================================
+         */
+
+        // --- 1. 사운드 합성 엔진 (외부 파일 없이 실시간 타격음 생성) ---
+        class SoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            toggle() {
+                this.enabled = !this.enabled;
+                return this.enabled;
+            }
+
+            // 묵직한 타격음 + 종이 구겨지는 소리
+            playHit(tool = 'fist', isBook = true) {
+                if (!this.enabled) return;
+                try {
+                    this.init();
+                    const now = this.ctx.currentTime;
+
+                    // 1) 저음 펀치 임팩트 (Oscillator)
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = tool === 'hammer' ? 'square' : 'triangle';
+                    
+                    const baseFreq = tool === 'hammer' ? 180 : 130;
+                    osc.frequency.setValueAtTime(baseFreq + Math.random() * 30, now);
+                    osc.frequency.exponentialRampToValueAtTime(35, now + 0.14);
+
+                    gain.gain.setValueAtTime(0.45, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+
+                    // 2) 종이 찢어짐 / 플라스틱 깨짐 노이즈 (White Noise Buffer)
+                    const bufferSize = this.ctx.sampleRate * (tool === 'rip' ? 0.22 : 0.12);
+                    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = Math.random() * 2 - 1;
+                    }
+
+                    const noise = this.ctx.createBufferSource();
+                    noise.buffer = buffer;
+
+                    // 밴드패스 필터로 종이/파편 질감 조절
+                    const filter = this.ctx.createBiquadFilter();
+                    filter.type = isBook ? 'bandpass' : 'highpass';
+                    filter.frequency.setValueAtTime(isBook ? (tool === 'rip' ? 2400 : 1400) : 3000, now);
+                    filter.Q.value = isBook ? 1.5 : 0.8;
+
+                    const noiseGain = this.ctx.createGain();
+                    noiseGain.gain.setValueAtTime(tool === 'rip' ? 0.4 : 0.28, now);
+                    noiseGain.gain.exponentialRampToValueAtTime(0.01, now + (tool === 'rip' ? 0.22 : 0.12));
+
+                    noise.connect(filter);
+                    filter.connect(noiseGain);
+                    noiseGain.connect(this.ctx.destination);
+                    noise.start(now);
+                } catch (e) {
+                    console.warn('Audio playback skipped:', e);
+                }
+            }
+
+            // 완파(폭발) 사운드
+            playDestroy() {
+                if (!this.enabled) return;
+                try {
+                    this.init();
+                    const now = this.ctx.currentTime;
+
+                    // 웅장한 폭발 저음
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(110, now);
+                    osc.frequency.exponentialRampToValueAtTime(22, now + 0.45);
+
+                    gain.gain.setValueAtTime(0.6, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.48);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.48);
+
+                    // 산산조각 파편 노이즈
+                    const bufferSize = this.ctx.sampleRate * 0.4;
+                    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = Math.random() * 2 - 1;
+                    }
+                    const noise = this.ctx.createBufferSource();
+                    noise.buffer = buffer;
+
+                    const noiseGain = this.ctx.createGain();
+                    noiseGain.gain.setValueAtTime(0.5, now);
+                    noiseGain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+
+                    noise.connect(noiseGain);
+                    noiseGain.connect(this.ctx.destination);
+                    noise.start(now);
+                } catch (e) {
+                    console.warn('Destroy audio skipped:', e);
+                }
+            }
+        }
+
+        const soundEngine = new SoundEngine();
+
+        // --- 2. 뿌실 수 있는 물건(책 & 소품) 데이터 정의 ---
+        const ITEMS = [
+            {
+                id: 'korean',
+                name: '국어 책',
+                fullName: '고등 국어 (문학·비문학)',
+                type: 'book',
+                maxHp: 100,
+                coverGradient: 'from-rose-600 via-red-600 to-red-800',
+                accentColor: '#fecdd3',
+                badge: '2026 수능특강',
+                subtitle: '현대시 · 고전시가 · 독서 지문 총정리',
+                patternText: '가나다라마바사 아자차카타파하 훈민정음 관동별곡 비문학 지문 분석',
+                particleColors: ['#ffffff', '#f4f4f5', '#e11d48', '#fda4af']
+            },
+            {
+                id: 'math',
+                name: '수학 책',
+                fullName: '수학의 정석 · 미적분',
+                type: 'book',
+                maxHp: 120,
+                coverGradient: 'from-blue-600 via-indigo-700 to-slate-900',
+                accentColor: '#bfdbfe',
+                badge: '심화 기출문제집',
+                subtitle: '함수 · 미분과 적분 · 확률과 통계',
+                patternText: '∫ f(x)dx = F(x) + C   lim(x→∞)   sin²θ + cos²θ = 1   ∑ n(n+1)/2',
+                particleColors: ['#ffffff', '#e2e8f0', '#2563eb', '#93c5fd']
+            },
+            {
+                id: 'english',
+                name: '영어 책',
+                fullName: '영단어 5000 · 독해 완성',
+                type: 'book',
+                maxHp: 100,
+                coverGradient: 'from-emerald-600 via-teal-700 to-emerald-950',
+                accentColor: '#a7f3d0',
+                badge: '필수 어휘 암기장',
+                subtitle: '수능 필수 영단어 & 구문 독해 마스터',
+                patternText: 'ABCDEFGHIJKLMN OPQRSTUVWXYZ Vocabulary Grammar Reading Comprehension',
+                particleColors: ['#ffffff', '#f4f4f5', '#059669', '#6ee7b7']
+            },
+            {
+                id: 'science',
+                name: '과학 책',
+                fullName: '통합과학 · 물리학Ⅰ',
+                type: 'book',
+                maxHp: 110,
+                coverGradient: 'from-purple-600 via-violet-700 to-indigo-950',
+                accentColor: '#ddd6fe',
+                badge: '핵심 개념완성',
+                subtitle: '역학 · 전자기학 · 화학 반응 · 생명 시스템',
+                patternText: 'E = mc²   F = ma   H₂O + CO₂   PV = nRT   원소주기율표',
+                particleColors: ['#ffffff', '#f3e8ff', '#7c3aed', '#c4b5fd']
+            },
+            {
+                id: 'keyboard',
+                name: '고장난 키보드',
+                fullName: '타자 안 먹히는 낡은 키보드',
+                type: 'gadget',
+                maxHp: 130,
+                particleColors: ['#27272a', '#52525b', '#a1a1aa', '#ef4444']
+            },
+            {
+                id: 'clock',
+                name: '자명종 시계',
+                fullName: '아침마다 울리는 시끄러운 알람시계',
+                type: 'clock',
+                maxHp: 90,
+                particleColors: ['#ef4444', '#fca5a5', '#e4e4e7', '#38bdf8']
+            }
+        ];
+
+        // 타격 시 튀어나오는 코믹 감탄사 목록
+        const IMPACT_WORDS = {
+            fist: ['퍽!!', '콰직!!', '빡!!', '스트레스 타파!', '날아가라!', '한방 더!'],
+            hammer: ['쾅!!', '찌그러져라!', '박살!!', '다 부숴버려!', '콰광!!', '초토화!'],
+            rip: ['찌이익!!', '북북!!', '갈기갈기!', '종이 눈보라!', '찢어버려!!', '시원하다!']
+        };
+
+        // --- 3. 애플리케이션 상태 관리 ---
+        let state = {
+            currentItem: ITEMS[0],
+            hp: ITEMS[0].maxHp,
+            combo: 0,
+            comboTimer: null,
+            destroyedTotal: 0,
+            currentTool: 'fist',
+            isDestroyed: false
+        };
+
+        // --- 4. DOM 요소 참조 ---
+        const appBody = document.getElementById('app-body');
+        const startScreen = document.getElementById('start-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const playBtn = document.getElementById('play-btn');
+        const homeBtn = document.getElementById('home-btn');
+        const soundToggleBtn = document.getElementById('sound-toggle-btn');
+        const soundIcon = document.getElementById('sound-icon');
+        const soundLabel = document.getElementById('sound-label');
+        const itemSelector = document.getElementById('item-selector');
+        const targetWrapper = document.getElementById('target-wrapper');
+        const targetObject = document.getElementById('target-object');
+        const currentItemTitle = document.getElementById('current-item-title');
+        const hpBar = document.getElementById('hp-bar');
+        const hpText = document.getElementById('hp-text');
+        const comboCountEl = document.getElementById('combo-count');
+        const destroyedCountEl = document.getElementById('destroyed-count');
+        const respawnOverlay = document.getElementById('respawn-overlay');
+        const respawnBtn = document.getElementById('respawn-btn');
+        const resetCurrentBtn = document.getElementById('reset-current-btn');
+        const smashStage = document.getElementById('smash-stage');
+
+        // --- 5. 물리 파티클 시스템 (HTML5 Canvas) ---
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y, color, isPaper = true) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.isPaper = isPaper;
+                // 사방으로 폭발하듯 퍼지는 속도
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 14 + 4;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed - 6; // 위쪽으로 살짝 솟구침
+                this.gravity = 0.55;
+                this.drag = 0.96;
+                this.width = isPaper ? (Math.random() * 16 + 8) : (Math.random() * 10 + 5);
+                this.height = isPaper ? (Math.random() * 10 + 5) : this.width;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 20;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.012;
+            }
+
+            update() {
+                this.vx *= this.drag;
+                this.vy *= this.drag;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.rotation += this.rotationSpeed;
+                this.alpha -= this.decay;
+            }
+
+            draw(context) {
+                if (this.alpha <= 0) return;
+                context.save();
+                context.globalAlpha = Math.max(0, this.alpha);
+                context.translate(this.x, this.y);
+                context.rotate((this.rotation * Math.PI) / 180);
+                context.fillStyle = this.color;
+                
+                if (this.isPaper) {
+                    // 찢어진 종이 조각 모양 (약간 비대칭 사각형)
+                    context.beginPath();
+                    context.moveTo(-this.width / 2, -this.height / 2);
+                    context.lineTo(this.width / 2, -this.height / 3);
+                    context.lineTo(this.width / 2.5, this.height / 2);
+                    context.lineTo(-this.width / 2, this.height / 2.5);
+                    context.closePath();
+                    context.fill();
+                    // 종이 테두리 그림자
+                    context.strokeStyle = 'rgba(0,0,0,0.15)';
+                    context.lineWidth = 1;
+                    context.stroke();
+                } else {
+                    // 파편 조각
+                    context.fillRect(-this.width / 2, -this.height / 2, this.width, this.height);
+                }
+                context.restore();
+            }
+        }
+
+        function spawnParticles(x, y, count = 18) {
+            const colors = state.currentItem.particleColors;
+            const isBook = state.currentItem.type === 'book';
+            for (let i = 0; i < count; i++) {
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particles.push(new Particle(x, y, color, isBook));
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw(ctx);
+                if (particles[i].alpha <= 0 || particles[i].y > canvas.height + 50) {
+                    particles.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        // --- 6. UI 및 실물 아이템 렌더링 로직 ---
+        function renderItemSelector() {
+            itemSelector.innerHTML = '';
+            ITEMS.forEach(item => {
+                const isSelected = state.currentItem.id === item.id;
+                const btn = document.createElement('button');
+                btn.className = `item-btn shrink-0 px-4 py-2.5 rounded-xl font-black text-xs sm:text-sm border-2 flex items-center gap-2 cursor-pointer ${
+                    isSelected 
+                    ? 'bg-yellow-400 text-zinc-950 border-white scale-105' 
+                    : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border-zinc-700'
+                }`;
+                
+                const icon = item.type === 'book' ? '📘' : (item.id === 'keyboard' ? '⌨️' : '⏰');
+                btn.innerHTML = `<span>${icon}</span><span>${item.name}</span>`;
+                
+                btn.addEventListener('click', () => {
+                    selectItem(item);
+                });
+                itemSelector.appendChild(btn);
+            });
+        }
+
+        function selectItem(item) {
+            state.currentItem = item;
+            state.hp = item.maxHp;
+            state.isDestroyed = false;
+            respawnOverlay.classList.add('hidden');
+            targetObject.style.opacity = '1';
+            targetObject.style.transform = 'scale(1) rotate(0deg)';
+            
+            renderItemSelector();
+            updateHpUI();
+            renderTargetGraphic();
+        }
+
+        function updateHpUI() {
+            const pct = Math.max(0, Math.round((state.hp / state.currentItem.maxHp) * 100));
+            currentItemTitle.textContent = state.currentItem.fullName;
+            hpBar.style.width = `${pct}%`;
+            hpText.textContent = `${pct}%`;
+
+            // 체력에 따른 게이지 색상 변화
+            if (pct > 50) {
+                hpBar.className = 'h-full bg-gradient-to-r from-emerald-500 to-lime-400 rounded-full transition-all duration-100';
+            } else if (pct > 25) {
+                hpBar.className = 'h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full transition-all duration-100';
+            } else {
+                hpBar.className = 'h-full bg-gradient-to-r from-red-600 to-rose-500 rounded-full transition-all duration-100';
+            }
+        }
+
+        // 실물 같은 2.5D 책 및 물건 그래픽 + 데미지 상태 시각화
+        function renderTargetGraphic() {
+            const item = state.currentItem;
+            const hpPct = (state.hp / item.maxHp) * 100;
+
+            // 파손 단계 계산 (0: 멀쩡, 1: 구겨짐/금감, 2: 심하게 찢어짐, 3: 너덜너덜, 4: 완파)
+            let damageStage = 0;
+            if (hpPct <= 0) damageStage = 4;
+            else if (hpPct <= 25) damageStage = 3;
+            else if (hpPct <= 50) damageStage = 2;
+            else if (hpPct <= 75) damageStage = 1;
+
+            // 파손 단계에 따른 변형 및 SVG 오버레이
+            const damageOverlaySVG = getDamageOverlaySVG(damageStage, item.type === 'book');
+
+            if (item.type === 'book') {
+                // 실물 교과서/문제집 그래픽
+                targetObject.innerHTML = `
+                    <div class="book-3d w-56 h-72 sm:w-64 sm:h-80 bg-gradient-to-br ${item.coverGradient} p-5 flex flex-col justify-between relative overflow-hidden select-none border border-white/20"
+                         style="${damageStage >= 2 ? 'transform: skewX(-2deg);' : ''}">
+                        
+                        <!-- 책 제본선 및 우측 페이지 두께 -->
+                        <div class="book-spine-crease"></div>
+                        <div class="book-pages-edge"></div>
+
+                        <!-- 배경 은은한 교과서 텍스트 패턴 -->
+                        <div class="absolute inset-0 opacity-10 text-[11px] font-bold leading-relaxed p-4 pointer-events-none break-all">
+                            ${item.patternText.repeat(6)}
+                        </div>
+
+                        <!-- 상단 출판사/시리즈 배지 -->
+                        <div class="relative z-10 pl-3 flex justify-between items-start">
+                            <span class="bg-black/40 backdrop-blur-xs text-white text-[10px] sm:text-xs font-black px-2.5 py-1 rounded-md border border-white/20">
+                                ${item.badge}
+                            </span>
+                            <span class="text-white/80 font-black text-xs">제1권</span>
+                        </div>
+
+                        <!-- 중앙 책 제목 영역 -->
+                        <div class="relative z-10 pl-3 my-auto">
+                            <div class="w-10 h-1 bg-yellow-400 mb-2 rounded-full"></div>
+                            <h2 class="font-impact text-4xl sm:text-5xl text-white drop-shadow-md tracking-tight leading-tight">
+                                ${item.name}
+                            </h2>
+                            <p class="text-xs sm:text-sm font-bold mt-2 leading-snug" style="color: ${item.accentColor}">
+                                ${item.subtitle}
+                            </p>
+                        </div>
+
+                        <!-- 하단 바코드 및 교육과정 표기 -->
+                        <div class="relative z-10 pl-3 pt-3 border-t border-white/20 flex items-end justify-between">
+                            <div>
+                                <div class="text-[9px] text-white/70 font-bold">교육부 검정 고등학교 교과서</div>
+                                <div class="text-[11px] text-yellow-300 font-black">미래창조출판사</div>
+                            </div>
+                            <!-- 실물 바코드 모양 -->
+                            <div class="bg-white p-1 rounded-xs flex gap-[1.5px] h-6 items-center">
+                                <div class="w-[2px] h-full bg-black"></div>
+                                <div class="w-[1px] h-full bg-black"></div>
+                                <div class="w-[3px] h-full bg-black"></div>
+                                <div class="w-[1px] h-full bg-black"></div>
+                                <div class="w-[2px] h-full bg-black"></div>
+                                <div class="w-[1px] h-full bg-black"></div>
+                                <div class="w-[2px] h-full bg-black"></div>
+                            </div>
+                        </div>
+
+                        <!-- 파손(구겨짐, 찢어짐, 뜯긴 페이지) SVG 레이어 -->
+                        ${damageOverlaySVG}
+                    </div>
+                `;
+            } else if (item.id === 'keyboard') {
+                // 실물 기계식 키보드 그래픽
+                let keysHTML = '';
+                for (let i = 0; i < 24; i++) {
+                    const isMissing = damageStage >= 2 && (i % 3 === 0 || i === 7 || i === 14);
+                    const isCrooked = damageStage >= 1 && (i % 2 === 0);
+                    keysHTML += `
+                        <div class="h-7 sm:h-8 rounded-md flex items-center justify-center text-[10px] font-black transition-all ${
+                            isMissing 
+                            ? 'bg-zinc-950 border border-zinc-800 shadow-inner' 
+                            : 'bg-zinc-700 text-zinc-200 border-b-4 border-zinc-900 shadow-sm'
+                        }" style="${isCrooked && !isMissing ? 'transform: rotate(' + ((i % 5) - 2) * 4 + 'deg);' : ''}">
+                            ${isMissing ? '' : ['ESC','Q','W','E','R','T','Y','A','S','D','F','G','H','Z','X','C','V','B','N','M','ALT','FN','DEL','↵'][i]}
+                        </div>
+                    `;
+                }
+
+                targetObject.innerHTML = `
+                    <div class="gadget-3d w-72 sm:w-80 h-52 bg-gradient-to-b from-zinc-700 to-zinc-800 p-4 border-2 border-zinc-600 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex justify-between items-center text-[10px] font-black text-zinc-400">
+                            <span>MECHANICAL PRO-X</span>
+                            <div class="flex gap-1.5">
+                                <span class="w-2 h-2 rounded-full ${damageStage >= 2 ? 'bg-zinc-900' : 'bg-red-500 animate-pulse'}"></span>
+                                <span class="w-2 h-2 rounded-full ${damageStage >= 1 ? 'bg-zinc-900' : 'bg-green-500'}"></span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-6 gap-1.5 my-2">
+                            ${keysHTML}
+                        </div>
+                        <div class="h-7 bg-zinc-700 rounded-md border-b-4 border-zinc-900 mx-8 flex items-center justify-center text-[10px] text-zinc-400 font-bold">
+                            SPACE BAR
+                        </div>
+                        ${damageOverlaySVG}
+                    </div>
+                `;
+            } else {
+                // 실물 자명종 알람시계 그래픽
+                targetObject.innerHTML = `
+                    <div class="relative flex flex-col items-center">
+                        <!-- 상단 벨 두 개 -->
+                        <div class="flex justify-between w-48 -mb-4 z-0">
+                            <div class="w-14 h-10 bg-gradient-to-b from-red-500 to-red-700 rounded-t-full border-2 border-zinc-900 transform -rotate-25 ${damageStage >= 2 ? 'translate-y-2 -rotate-45' : ''}"></div>
+                            <div class="w-14 h-10 bg-gradient-to-b from-red-500 to-red-700 rounded-t-full border-2 border-zinc-900 transform rotate-25 ${damageStage >= 3 ? 'opacity-30 translate-x-3' : ''}"></div>
+                        </div>
+                        <!-- 시계 몸통 -->
+                        <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-gradient-to-br from-red-500 via-red-600 to-red-800 p-4 shadow-2xl border-4 border-zinc-900 flex items-center justify-center relative z-10 overflow-hidden">
+                            <div class="w-full h-full rounded-full bg-zinc-100 border-4 border-zinc-300 shadow-inner flex flex-col items-center justify-center relative">
+                                <span class="font-impact text-3xl sm:text-4xl text-zinc-900 tracking-wider">06:30</span>
+                                <span class="text-xs font-black text-red-600 mt-1 animate-pulse">ALARM ON!</span>
+                                <!-- 시계 바늘 -->
+                                <div class="absolute w-1.5 h-16 bg-zinc-900 rounded-full origin-bottom bottom-1/2 transform -rotate-45"></div>
+                                <div class="absolute w-1 h-20 bg-red-600 rounded-full origin-bottom bottom-1/2 transform rotate-90"></div>
+                                <div class="w-4 h-4 rounded-full bg-zinc-900 z-10"></div>
+                            </div>
+                            ${damageOverlaySVG}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // 단계별 파손(금, 구겨짐, 찢어진 종이 속살) SVG 생성기
+        function getDamageOverlaySVG(stage, isBook) {
+            if (stage === 0) return '';
+
+            let svgContent = '';
+
+            // 1단계 이상: 구겨진 주름 및 잔금
+            if (stage >= 1) {
+                svgContent += `
+                    <path d="M 30 40 L 85 95 L 60 140 M 180 30 L 140 80 L 175 130" 
+                          stroke="rgba(0,0,0,0.45)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M 32 40 L 87 95 L 62 140" 
+                          stroke="rgba(255,255,255,0.35)" stroke-width="1.5" fill="none"/>
+                `;
+            }
+
+            // 2단계 이상: 겉표지가 찢어져 하얀 속지(또는 내부 기판)가 드러남
+            if (stage >= 2) {
+                const innerColor = isBook ? '#f4f4f5' : '#18181b';
+                svgContent += `
+                    <polygon points="150,0 260,0 260,110 210,85 185,105 165,65" fill="${innerColor}" stroke="rgba(0,0,0,0.3)" stroke-width="2"/>
+                    ${isBook ? '<line x1="175" y1="30" x2="245" y2="30" stroke="#a1a1aa" stroke-width="2"/><line x1="185" y1="50" x2="245" y2="50" stroke="#a1a1aa" stroke-width="2"/><line x1="195" y1="70" x2="245" y2="70" stroke="#a1a1aa" stroke-width="2"/>' : ''}
+                `;
+            }
+
+            // 3단계 이상: 중앙이 크게 찢어지고 너덜너덜해짐
+            if (stage >= 3) {
+                const innerColor = isBook ? '#e4e4e7' : '#09090b';
+                svgContent += `
+                    <polygon points="0,160 65,145 110,190 85,235 120,275 40,320 0,320" fill="${innerColor}" stroke="rgba(0,0,0,0.4)" stroke-width="2.5"/>
+                    <path d="M 40 20 L 130 150 L 95 260 L 190 310" stroke="rgba(0,0,0,0.75)" stroke-width="5" fill="none"/>
+                    <path d="M 210 130 L 120 195 L 230 250" stroke="rgba(0,0,0,0.65)" stroke-width="4" fill="none"/>
+                `;
+            }
+
+            return `
+                <svg class="absolute inset-0 w-full h-full pointer-events-none z-20" viewBox="0 0 260 320" preserveAspectRatio="none">
+                    ${svgContent}
+                </svg>
+            `;
+        }
+
+        // --- 7. 타격 인터랙션 및 연출 로직 ---
+        function handleSmash(clientX, clientY) {
+            if (state.isDestroyed) return;
+
+            // 도구별 데미지 설정
+            const damageMap = {
+                fist: 12,
+                hammer: 18,
+                rip: 15
+            };
+            const damage = damageMap[state.currentTool] || 12;
+
+            // 체력 차감
+            state.hp = Math.max(0, state.hp - damage);
+
+            // 콤보 증가 및 타이머 리셋
+            state.combo += 1;
+            comboCountEl.textContent = `${state.combo} HIT`;
+            clearTimeout(state.comboTimer);
+            state.comboTimer = setTimeout(() => {
+                state.combo = 0;
+                comboCountEl.textContent = '0 HIT';
+            }, 1500);
+
+            // 1) 사운드 재생
+            soundEngine.playHit(state.currentTool, state.currentItem.type === 'book');
+
+            // 2) 화면 진동 & 타겟 찌그러짐 애니메이션
+            appBody.classList.remove('shake-hard');
+            void appBody.offsetWidth; // Reflow 강제 실행으로 애니메이션 재시작
+            appBody.classList.add('shake-hard');
+
+            targetObject.classList.remove('squish-hit');
+            void targetObject.offsetWidth;
+            targetObject.classList.add('squish-hit');
+
+            // 3) 물리 파티클(종이/파편) 분출
+            const particleCount = state.currentTool === 'rip' ? 24 : 16;
+            spawnParticles(clientX, clientY, particleCount);
+
+            // 4) 코믹 타격 텍스트 띄우기
+            spawnFloatingText(clientX, clientY);
+
+            // 5) UI 및 파손 그래픽 업데이트
+            updateHpUI();
+            renderTargetGraphic();
+
+            // 6) 완파 판정
+            if (state.hp <= 0) {
+                triggerCompleteDestruction(clientX, clientY);
+            }
+        }
+
+        function spawnFloatingText(x, y) {
+            const words = IMPACT_WORDS[state.currentTool];
+            const word = words[Math.floor(Math.random() * words.length)];
+            const colors = ['text-yellow-400', 'text-red-500', 'text-white', 'text-orange-400'];
+            const colorClass = colors[Math.floor(Math.random() * colors.length)];
+
+            const el = document.createElement('div');
+            el.className = `floating-text font-impact text-2xl sm:text-4xl ${colorClass}`;
+            el.textContent = word;
+            
+            // 클릭 위치 주변에 약간 랜덤하게 배치 (스크롤 위치 반영)
+            const offsetX = (Math.random() - 0.5) * 60;
+            const offsetY = (Math.random() - 0.5) * 40;
+            el.style.left = `${x + window.scrollX + offsetX}px`;
+            el.style.top = `${y + window.scrollY + offsetY}px`;
+
+            document.body.appendChild(el);
+            setTimeout(() => {
+                el.remove();
+            }, 650);
+        }
+
+        function triggerCompleteDestruction(x, y) {
+            state.isDestroyed = true;
+            state.destroyedTotal += 1;
+            destroyedCountEl.textContent = `${state.destroyedTotal}개`;
+
+            // 폭발 사운드 및 대규모 파편 파티클
+            soundEngine.playDestroy();
+            const rect = targetObject.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            spawnParticles(centerX, centerY, 75);
+
+            // 아이템 날아가며 사라지는 연출
+            targetObject.style.transition = 'all 0.35s cubic-bezier(0.36, 0, 0.66, -0.56)';
+            targetObject.style.transform = 'scale(1.3) rotate(18deg)';
+            targetObject.style.opacity = '0.15';
+
+            // 완파 오버레이 표시
+            setTimeout(() => {
+                respawnOverlay.classList.remove('hidden');
+            }, 250);
+        }
+
+        // --- 8. 이벤트 리스너 연결 ---
+        // 시작 화면 -> 플레이 화면 전환
+        playBtn.addEventListener('click', () => {
+            soundEngine.init();
+            soundEngine.playHit('fist', true);
+            startScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            selectItem(ITEMS[0]);
+        });
+
+        // 홈 버튼 (시작 화면으로 복귀)
+        homeBtn.addEventListener('click', () => {
+            gameScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+        });
+
+        // 사운드 토글 버튼
+        soundToggleBtn.addEventListener('click', () => {
+            const isOn = soundEngine.toggle();
+            soundIcon.textContent = isOn ? '🔊' : '🔇';
+            soundLabel.textContent = isOn ? '소리 켜짐' : '음소거';
+            soundToggleBtn.classList.toggle('text-yellow-400', isOn);
+            soundToggleBtn.classList.toggle('text-zinc-500', !isOn);
+        });
+
+        // 타격 대상 클릭 및 모바일 멀티터치 지원
+        targetWrapper.addEventListener('pointerdown', (e) => {
+            // 오버레이 버튼 클릭 시 타격 이벤트 중복 방지
+            if (e.target.closest('#respawn-btn')) return;
+            e.preventDefault();
+            handleSmash(e.clientX, e.clientY);
+        });
+
+        // 새 책/물건 가져오기 버튼
+        respawnBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            soundEngine.playHit('fist', true);
+            selectItem(state.currentItem);
+        });
+
+        resetCurrentBtn.addEventListener('click', () => {
+            soundEngine.playHit('fist', true);
+            selectItem(state.currentItem);
+        });
+
+        // 타격 도구 선택 버튼
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tool-btn').forEach(b => {
+                    b.classList.remove('bg-red-600', 'text-white', 'border-yellow-400');
+                    b.classList.add('bg-zinc-800', 'text-zinc-300', 'border-zinc-700');
+                });
+                btn.classList.remove('bg-zinc-800', 'text-zinc-300', 'border-zinc-700');
+                btn.classList.add('bg-red-600', 'text-white', 'border-yellow-400');
+                state.currentTool = btn.dataset.tool;
+            });
+        });
+
+        // 윈도우 로드 시 파티클 애니메이션 루프 시작
+        window.onload = function () {
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
